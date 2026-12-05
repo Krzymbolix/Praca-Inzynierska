@@ -1,0 +1,25 @@
+# Foldery generowane automatycznie przez Altium
+History/
+__Previews/
+Project Logs for*/
+Project Outputs for*/
+
+# Pliki tymczasowe i blokady (Lock files)
+~$*
+*.tmp
+*.Ldf
+*.log
+
+# Raporty i pliki podglądu
+*.htm
+*.html
+*.rep
+*.drc
+*.erc
+
+# Skompilowane biblioteki (opcjonalnie - odkomentuj, jeśli trzymasz tylko źródła SchLib/PcbLib)
+# *.IntLib
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
