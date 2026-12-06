@@ -24,13 +24,6 @@ int main(void)
 
 	printk("Starting Bluetooth NFC Pairing Reference sample\n");
 
-	/* Inicjalizacja UART do fingerprint sensor */
-	err = fingerprint_init();
-	if (err) {
-		printk("Fingerprint init failed, err: %d\n", err);
-		return 0;
-	}
-
 	err = dk_leds_init();
 	if (err) {
 		printk("Cannot init LEDs!\n");
@@ -53,6 +46,15 @@ int main(void)
 	if (err) {
 		return 0;
 	}
+
+	/* Inicjalizacja UART do fingerprint sensor */
+	err = fingerprint_init();
+	if (err) {
+		printk("Fingerprint init failed, err: %d\n", err);
+		return 0;
+	}
+
+	fingerprint_add_fingerprint();
 
 	for (;;) {
 		k_poll(events, ARRAY_SIZE(events), K_FOREVER);
