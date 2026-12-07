@@ -1,6 +1,5 @@
 #include "nfc.h"
 #include "ble.h"
-#include <dk_buttons_and_leds.h>
 #include <nfc_t4t_lib.h>
 #include <nfc/t4t/ndef_file.h>
 #include <nfc/ndef/msg.h>
@@ -10,7 +9,6 @@
 #include <nfc/ndef/le_oob_rec_parser.h>
 #include <nfc/tnep/ch.h>
 
-#define NFC_FIELD_LED DK_LED2
 #define NFC_NDEF_LE_OOB_REC_PARSER_BUFF_SIZE 150
 #define NFC_TNEP_BUFFER_SIZE 1024
 
@@ -30,13 +28,11 @@ static void nfc_callback(void *context,
 	switch (event) {
 	case NFC_T4T_EVENT_FIELD_ON:
 		nfc_tnep_tag_on_selected();
-		dk_set_led_on(NFC_FIELD_LED);
 		adv_permission = true;
 		break;
 
 	case NFC_T4T_EVENT_FIELD_OFF:
 		nfc_tnep_tag_on_selected();
-		dk_set_led_off(NFC_FIELD_LED);
 		break;
 
 	case NFC_T4T_EVENT_NDEF_READ:

@@ -135,7 +135,7 @@ int32_t fingerprint_delete_all_fingerprints(void)
     uint8_t command[5] = {0x05, 0x00, 0x00, 0x00, 0x00};
     uint8_t response[5];
     uart_send_command(command);
-    uint8_t err = uart_receive_response(response);
+    int32_t err = uart_receive_response(response);
     if (err != 0) {
         printk("Error in comunication with fingerprint sensor while trying to delete fingerprints %d\n", err);
         return err;

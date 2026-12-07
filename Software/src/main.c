@@ -1,22 +1,14 @@
 #include <zephyr/kernel.h>
+#include <zephyr/sys/poweroff.h>
 #include <dk_buttons_and_leds.h>
 #include "ble.h"
 #include "nfc.h"
 #include "fingerprint_sensor.h"
+#include "btn.h"
 
-#define KEY_BOND_REMOVE_MASK DK_BTN4_MSK
 #define K_POOL_EVENTS_CNT (NFC_EVENTS_CNT + 1)
 
 static struct k_poll_event events[K_POOL_EVENTS_CNT];
-
-static void button_changed(uint32_t button_state, uint32_t has_changed)
-{
-	uint32_t buttons = button_state & has_changed;
-
-	if (buttons & KEY_BOND_REMOVE_MASK) {
-		ble_unpair_all();
-	}
-}
 
 int main(void)
 {
@@ -30,7 +22,7 @@ int main(void)
 		return 0;
 	}
 
-	err = dk_buttons_init(button_changed);
+	err = btn_init();
 	if (err) {
 		printk("Cannot init buttons (err %d)\n", err);
 	}
@@ -54,12 +46,12 @@ int main(void)
 		return 0;
 	}
 
-	fingerprint_delete_all_fingerprints();
-	fingerprint_add_fingerprint();
-	printk("Fingerprint saved\n");
-	k_sleep(K_SECONDS(5));
-	printk("Please authorise yourself\n");
-	fingerprint_validate_fingerprint();
+	// fingerprint_delete_all_fingerprints();
+	// fingerprint_add_fingerprint();
+	// printk("Fingerprint saved\n");
+	// k_sleep(K_SECONDS(5));
+	// printk("Please authorise yourself\n");
+	// fingerprint_validate_fingerprint();
 
 	for (;;) {
 		k_poll(events, ARRAY_SIZE(events), K_FOREVER);
