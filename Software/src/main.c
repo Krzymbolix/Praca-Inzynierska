@@ -54,7 +54,12 @@ int main(void)
 		return 0;
 	}
 
+	fingerprint_delete_all_fingerprints();
 	fingerprint_add_fingerprint();
+	printk("Fingerprint saved\n");
+	k_sleep(K_SECONDS(5));
+	printk("Please authorise yourself\n");
+	fingerprint_validate_fingerprint();
 
 	for (;;) {
 		k_poll(events, ARRAY_SIZE(events), K_FOREVER);

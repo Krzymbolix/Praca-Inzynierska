@@ -86,13 +86,13 @@ int32_t fingerprint_add_fingerprint(void)
     }
     if (err != 0)
     {
-        printk("\nError in comunication with fingerprint sensor while trying to add fingerprint%d", err);
+        printk("\nError in comunication with fingerprint sensor while trying to add fingerprint %d\n", err);
         return err;
 
     }
     command[2] = (response[2] + 1) % 0xFF;
     command[1] = command[2] == 0 ? response[1] + 1 : response[1];
-    command[3] = 0x01;
+    command[3] = 0x02;
     for (uint8_t i = 1; i < 4; i++)
     {
         command[0] = i;
@@ -100,29 +100,47 @@ int32_t fingerprint_add_fingerprint(void)
         err = uart_receive_response(response);
         if (err != 0)
         {
-            printk("\nError in comunication with fingerprint sensor while trying to add fingerprint%d", err);
+            printk("\nError in comunication with fingerprint sensor while trying to add fingerprint %d\n", err);
             return err;
 
         }
     }
-    command[0] = 0x09;
-    command[1] = 0x00;
-    command[2] = 0x00;
-    command[3] = 0x00;
-    for (uint8_t i = 0; i < 3; i++)
+}
+
+int32_t fingerprint_validate_fingerprint(void)
+{
+    uint8_t command[5] = {0x0C, 0x00, 0x00, 0x00, 0x00};
+    uint8_t response[5];
+    int32_t err;
+    for (uint8_t i = 0; i < 5; i++)
     {
         uart_send_command(command);
         err = uart_receive_response(response);
-        if (err == 0) {
-            break;
+        if (err != 0) {
+            printk("Error in comunication with fingerprint sensor while trying to validate fingerprint %d\n", err);
+            continue;
+        }
+        if (response[3] == 0x02)
+        {
+            printk("Permision granted\n");
+            return 0;
         }
     }
-    if (err != 0)
-    {
-        printk("\nError in comunication with fingerprint sensor while trying to add fingerprint%d", err);
-        return err;
+    printk("Permision denied\n");
+    return 1;
+}
 
+int32_t fingerprint_delete_all_fingerprints(void)
+{
+    uint8_t command[5] = {0x05, 0x00, 0x00, 0x00, 0x00};
+    uint8_t response[5];
+    uart_send_command(command);
+    uint8_t err = uart_receive_response(response);
+    if (err != 0) {
+        printk("Error in comunication with fingerprint sensor while trying to delete fingerprints %d\n", err);
+        return err;
     }
+    return 0;
 }
 
 /* Callback wywoływany sprzętowo po odebraniu danych */
